@@ -27,7 +27,20 @@
           <div class="levelup" id="levelup"><span>✦</span> POWER AWAKENED <b>TRUE FORM UNLOCKED</b></div>
           <div class="boss-banner" id="bossBanner"><span>⚠</span> AN ANCIENT PRESENCE stirs nearby</div>
           <div class="mobile-stick" id="stick"><span class="stick-knob"></span></div>
-          <div class="mobile-actions"><button data-action="attack">✦<small>HIT</small></button><button data-action="ability">◈<small>SKILL</small></button><button data-action="awaken">☼<small>AWAKEN</small></button></div>
+          <div class="mobile-actions"><button data-action="attack">✦<small>HIT</small></button><button data-action="ability">◈<small>SKILL</small></button><button data-action="awaken">☼<small>AWAKEN</small></button><button data-action="inventory" class="mobile-bag">▣<small>BAG</small></button></div>
+          <div class="inventory-overlay" id="inventoryOverlay" aria-hidden="true">
+            <header class="inventory-head"><div><small>ADVENTURER'S CACHE</small><b>INVENTORY</b></div><button id="closeInventory" aria-label="Close inventory">×</button></header>
+            <div class="equipment-grid">
+              <div class="equipment-slot" data-slot="head"><small>HEAD</small><button>—</button></div>
+              <div class="equipment-slot" data-slot="weapon"><small>WEAPON</small><button>—</button></div>
+              <div class="equipment-slot" data-slot="chest"><small>CHEST</small><button>—</button></div>
+              <div class="equipment-slot" data-slot="legs"><small>LEGS</small><button>—</button></div>
+              <div class="equipment-slot" data-slot="feet"><small>FEET</small><button>—</button></div>
+            </div>
+            <div class="inventory-stats" id="inventoryStats">NO EQUIPMENT BONUSES</div>
+            <div class="inventory-tabs"><b>LOOT</b><span id="inventoryCount">0 ITEMS</span></div>
+            <div class="loot-grid" id="lootGrid"><div class="empty-loot">Defeat bosses or open dungeon caches to find rare gear.</div></div>
+          </div>
         </div>
         <div class="bottom-controls">
           <div class="control-group"><span class="control-label">MOVE</span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
