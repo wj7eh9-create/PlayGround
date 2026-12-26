@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#111520">
+  <title>Eclipse Bound — Wilds of Aetheria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Eclipse Bound home"><span class="brand-mark">✦</span><span>ECLIPSE<span class="brand-soft">BOUND</span><small>WILDS OF AETHERIA</small></span></a>
+      <div class="top-center"><span class="live-dot"></span> THE FRONTIER IS ALIVE <span class="divider">/</span> <span id="clock">DAY 01 · 08:00</span></div>
+      <div class="top-right"><span class="online-mark">✧</span> SOLO EXPEDITION <button id="soundBtn" class="icon-button" aria-label="Toggle sound" title="Toggle sound">♫</button></div>
+    </header>
+    <section class="game-layout">
+      <div class="world-wrap">
+        <div class="canvas-frame">
+          <canvas id="game" width="960" height="600" aria-label="Eclipse Bound game world"></canvas>
+          <div class="world-vignette"></div>
+          <div class="zone-banner"><span class="zone-icon">⌁</span><span><small>YOU ARE EXPLORING</small><b id="zoneName">SUNMEADOW</b></span><span class="zone-line"></span><span class="weather">☀ &nbsp; CLEAR</span></div>
+          <div class="quest-card"><span class="quest-icon">✦</span><div><small>ACTIVE QUEST <span class="quest-tag">MAIN</span></small><b id="questTitle">A SPARK IN THE DARK</b><span id="questText">Find the shrine beyond the meadow</span></div><span class="quest-arrow">↗</span></div>
+          <div class="map-frame"><canvas id="minimap" width="120" height="120"></canvas><span class="map-label">FIELD MAP <i>＋</i></span></div>
+          <div class="interact-hint" id="interactHint"><kbd>E</kbd><span>INTERACT</span></div>
+          <div class="toast" id="toast"></div>
+          <div class="levelup" id="levelup"><span>✦</span> POWER AWAKENED <b>TRUE FORM UNLOCKED</b></div>
+          <div class="boss-banner" id="bossBanner"><span>⚠</span> AN ANCIENT PRESENCE stirs nearby</div>
+          <div class="mobile-stick" id="stick"><span class="stick-knob"></span></div>
+          <div class="mobile-actions"><button data-action="attack">✦<small>HIT</small></button><button data-action="ability">◈<small>SKILL</small></button><button data-action="awaken">☼<small>AWAKEN</small></button></div>
+        </div>
+        <div class="bottom-controls">
+          <div class="control-group"><span class="control-label">MOVE</span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+          <span class="control-divider"></span><div class="control-group"><kbd class="wide">SPACE</kbd><span>ATTACK</span></div>
+          <span class="control-divider"></span><div class="control-group"><kbd>Q</kbd><span>SPIRIT BURST</span></div>
+          <span class="control-divider"></span><div class="control-group"><kbd>R</kbd><span>AWAKEN</span></div>
+          <span class="control-prompt">EXPLORE THE WILD · BECOME THE LEGEND <span>↗</span></span>
+        </div>
+      </div>
+      <aside class="sidebar">
+        <section class="profile-panel">
+          <div class="panel-heading"><span>YOUR JOURNEY</span><span class="more">···</span></div>
+          <div class="hero-row"><div class="portrait"><span>✧</span><i>01</i></div><div class="hero-name"><b>KAITO</b><span>WANDERING SPIRIT</span></div><div class="rank">E<br><small>RANK</small></div></div>
+          <div class="stat-line"><span>VITALITY</span><div class="bar hp"><i id="hpBar"></i></div><b id="hpText">100 <small>/ 100</small></b></div>
+          <div class="stat-line"><span>SPIRIT</span><div class="bar mp"><i id="mpBar"></i></div><b id="mpText">100 <small>/ 100</small></b></div>
+          <div class="exp-label"><span>EXPERIENCE</span><b id="xpText">0 / 100</b></div><div class="bar xp"><i id="xpBar"></i></div>
+          <div class="coin-row"><span>◈ &nbsp;<b id="shardCount">12</b> AETHER SHARDS</span><span class="streak">✦ <b id="killCount">0</b> HUNTS</span></div>
+        </section>
+        <section class="power-panel">
+          <div class="panel-heading"><span>SPIRIT ATTUNEMENT</span><span class="power-state" id="powerState">DORMANT</span></div>
+          <div class="power-card"><div class="power-glyph" id="powerGlyph">☼</div><div><b id="powerName">SOLAR EMBER</b><small id="powerDesc">A spark waiting to become a star.</small></div><div class="power-lock" id="powerLock">01</div></div>
+          <div class="awakening-track"><span></span><i id="awakeningFill"></i></div>
+          <div class="power-foot"><span id="awakeningHint">HUNT TO GATHER SPIRIT</span><kbd>R</kbd></div>
+        </section>
+        <section class="world-panel">
+          <div class="panel-heading"><span>KNOWN FRONTIERS</span><span class="tiny-counter">01 <i>/</i> 03</span></div>
+          <div class="area-list" id="areaList">
+            <div class="area active"><span class="area-glyph meadow">✿</span><span><b>SUNMEADOW</b><small>LEVEL 1–3 · OPEN</small></span><span class="area-check">●</span></div>
+            <div class="area locked"><span class="area-glyph forest">♠</span><span><b>MOONWOOD</b><small>LEVEL 3–6 · ???</small></span><span class="area-check">⌑</span></div>
+            <div class="area locked"><span class="area-glyph peaks">▲</span><span><b>ASHEN PEAKS</b><small>LEVEL 6+ · ???</small></span><span class="area-check">⌑</span></div>
+          </div>
+        </section>
+        <div class="sidebar-bottom"><span>THE WORLD REMEMBERS YOUR NAME</span><span>VER. 01.04</span></div>
+      </aside>
+    </section>
+    <footer class="footer"><span>© AETHERIA FRONTIER PROJECT</span><span>✧ &nbsp; A WORLD WAITING TO BE WOKEN</span><span>BUILT FOR THE BOLD &nbsp; ↗</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
